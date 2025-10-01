@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Efecta Design System - Dark Purple Theme */
+
+@layer base {
+  :root {
+    /* Core purple palette */
+    --purple-900: 250 25% 12%;
+    --purple-800: 251 28% 16%;
+    --purple-700: 252 31% 22%;
+    --purple-600: 254 35% 30%;
+    --purple-500: 256 40% 42%;
+    --purple-400: 258 45% 55%;
+    --purple-300: 260 50% 70%;
+    --purple-200: 262 55% 82%;
+    --purple-100: 264 60% 92%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--purple-800)), hsl(var(--purple-600)));
+    --gradient-secondary: linear-gradient(180deg, hsl(var(--purple-700)), hsl(var(--purple-800)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--purple-700) / 0.6), hsl(var(--purple-800) / 0.8));
+    --gradient-button: linear-gradient(135deg, hsl(var(--purple-500)), hsl(var(--purple-400)));
+
+    /* Theme colors */
+    --background: var(--purple-900);
+    --foreground: 0 0% 98%;
+
+    --card: var(--purple-800);
+    --card-foreground: 0 0% 98%;
+
+    --popover: var(--purple-800);
+    --popover-foreground: 0 0% 98%;
+
+    --primary: var(--purple-500);
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: var(--purple-700);
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: var(--purple-700);
+    --muted-foreground: 0 0% 70%;
+
+    --accent: var(--purple-600);
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: var(--purple-700);
+    --input: var(--purple-700);
+    --ring: var(--purple-400);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode uses same colors as root for this purple theme */
+    --background: var(--purple-900);
+    --foreground: 0 0% 98%;
+    --card: var(--purple-800);
+    --card-foreground: 0 0% 98%;
+    --popover: var(--purple-800);
+    --popover-foreground: 0 0% 98%;
+    --primary: var(--purple-500);
+    --primary-foreground: 0 0% 98%;
+    --secondary: var(--purple-700);
+    --secondary-foreground: 0 0% 98%;
+    --muted: var(--purple-700);
+    --muted-foreground: 0 0% 70%;
+    --accent: var(--purple-600);
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: var(--purple-700);
+    --input: var(--purple-700);
+    --ring: var(--purple-400);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--gradient-primary);
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--purple-800));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--purple-500));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--purple-400));
+  }
+}
+
+@layer components {
+  .gradient-text {
+    background: var(--gradient-button);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-effect {
+    background: hsl(var(--purple-700) / 0.3);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--purple-600) / 0.2);
+  }
+
+  .card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px hsl(var(--purple-900) / 0.4);
+  }
+}
